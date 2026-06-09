@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>历史任务 — 抖音视频解析下载器</title>
+<meta name="description" content="查看抖音视频解析下载历史记录，管理已下载的视频文件。">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.fade-in { animation: fadeIn 0.3s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen pb-16 md:pb-0">
+
+<header class="bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center gap-3">
+        <span class="text-2xl">🎵</span>
+        <div class="flex-1">
+            <h1 class="text-xl font-bold">抖音视频解析下载器</h1>
+        </div>
+        <button id="userStatus" onclick="showAuthModal()"
+                class="px-4 py-2 bg-white/20 hover:bg-white/30 text-white rounded-xl text-sm font-medium transition backdrop-blur-sm border border-white/30 cursor-pointer"
+                title="点击注册或登录">👤 加载中...</button>
+    </div>
+</header>
+
+<nav class="bg-white border-b border-gray-200 shadow-sm hidden md:block">
+    <div class="max-w-6xl mx-auto px-4 flex gap-1">
+        <a href="/" class="px-5 py-3 text-sm font-medium text-gray-500 hover:text-pink-500 transition">🏠 首页</a>
+        <a href="/copywriting" class="px-5 py-3 text-sm font-medium text-gray-500 hover:text-pink-500 transition">📝 文案提取</a>
+        <a href="/history" class="px-5 py-3 text-sm font-medium text-pink-500 border-b-2 border-pink-500">📋 历史记录</a>
+        <a href="https://support.qq.com/products/800887" target="_blank" class="px-5 py-3 text-sm font-medium text-gray-500 hover:text-pink-500 transition">💬 反馈</a>
+    </div>
+</nav>
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-40">
+    <div class="flex justify-around py-2">
+        <a href="/" class="flex flex-col items-center text-gray-500 text-xs"><span class="text-lg">🏠</span>首页</a>
+        <a href="/copywriting" class="flex flex-col items-center text-gray-500 text-xs"><span class="text-lg">📝</span>文案</a>
+        <a href="/history" class="flex flex-col items-center text-pink-500 text-xs"><span class="text-lg">📋</span>历史</a>
+        <a href="https://support.qq.com/products/800887" target="_blank" class="flex flex-col items-center text-gray-500 text-xs"><span class="text-lg">💬</span>反馈</a>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 py-6 space-y-4">
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
+        <div class="flex flex-wrap gap-3 items-center">
+            <input type="text" id="searchInput" placeholder="按URL或关键词搜索..."
+                   class="flex-1 min-w-[200px] px-4 py-2 rounded-xl border border-gray-200 focus:border-pink-400 focus:ring-2 focus:ring-pink-100 outline-none text-sm">
+            <select id="statusFilter" onchange="loadHistory()"
+                    class="px-3 py-2 rounded-xl border border-gray-200 text-sm focus:border-pink-400 outline-none">
+                <option value="">全部状态</option>
+                <option value="completed">✅ 已完成</option>
+                <option value="failed">❌ 失败</option>
+                <option value="selecting">📋 待选择</option>
+                <option value="listing">🔍 解析中</option>
+            </select>
+            <button onclick="loadHistory()"
+                    class="px-4 py-2 bg-pink-500 hover:bg-pink-600 text-white rounded-xl text-sm font-medium transition">🔍 搜索</button>
+            <button onclick="refreshHistory()"
+                    class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-sm transition">🔄 刷新</button>
+        </div>
+    </div>
+
+    <div id="statsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+    <div id="taskList" class="space-y-3">
+        <p class="text-sm text-gray-400 text-center py-8">⏳ 加载中...</p>
+    </div>
+
+<footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-gray-400">
+    <a href="https://beian.miit.gov.cn/" target="_blank" class="hover:text-gray-500">浙ICP备2026035112号-1</a>
+    &nbsp;版权所有 © 2026
+</footer>
+
+</main>
+
+<script src="/static/app.js"></script>
+<script src="/static/history.js"></script>
+</body>
+</html>

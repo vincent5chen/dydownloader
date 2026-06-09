@@ -1,0 +1,7 @@
+# Dev dependencies — not needed in production
+-r requirements.txt
+
+pytest>=9.0
+pytest-asyncio>=1.4
+pytest-mock>=3.15
+aiosqlite>=0.22

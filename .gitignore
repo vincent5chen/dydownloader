@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Output directories
+output/
+videos/
+cookies/
+downloads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config (may contain secrets)
+config.yaml
+.env
+
+# Logs
+*.log
+logs/
+
+# Debug files
+debug_*.json
+debug_*.py
+
+# Large binary files
+*.mp4
+*.avi
+*.mov
+*.webm
+
+# Node (for xbogus JS signing)
+node_modules/
+
+# Cache
+.pytest_cache/
+.mypy_cache/
+*.tsbuildinfo

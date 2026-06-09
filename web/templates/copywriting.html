@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文案提取 — 抖音视频解析下载器</title>
+<meta name="description" content="上传抖音视频或从已下载视频中提取文案，支持OCR画面文字识别和ASR语音转文字。">
+<meta name="keywords" content="抖音文案提取,视频OCR,语音转文字,视频文字识别">
+<meta property="og:title" content="抖音视频文案提取">
+<meta property="og:description" content="上传视频自动提取文案，支持画面文字识别和语音转文字。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+* { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.fade-in { animation: fadeIn 0.3s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 0.8s linear infinite; }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen pb-16 md:pb-0">
+
+<header class="bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center gap-3">
+        <span class="text-2xl">🎵</span>
+        <div class="flex-1"><h1 class="text-xl font-bold">抖音视频解析下载器</h1></div>
+        <button id="userStatus" onclick="showAuthModal()"
+                class="px-4 py-2 bg-white/20 hover:bg-white/30 text-white rounded-xl text-sm font-medium transition backdrop-blur-sm border border-white/30 cursor-pointer">👤 加载中...</button>
+    </div>
+</header>
+
+<nav class="bg-white border-b border-gray-200 shadow-sm hidden md:block">
+    <div class="max-w-6xl mx-auto px-4 flex gap-1">
+        <a href="/" class="px-5 py-3 text-sm font-medium text-gray-500 hover:text-pink-500 transition">🏠 首页</a>
+        <a href="/copywriting" class="px-5 py-3 text-sm font-medium text-pink-500 border-b-2 border-pink-500">📝 文案提取</a>
+        <a href="/history" class="px-5 py-3 text-sm font-medium text-gray-500 hover:text-pink-500 transition">📋 历史记录</a>
+        <a href="https://support.qq.com/products/800887" target="_blank" class="px-5 py-3 text-sm font-medium text-gray-500 hover:text-pink-500 transition">💬 反馈</a>
+    </div>
+</nav>
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-40">
+    <div class="flex justify-around py-2">
+        <a href="/" class="flex flex-col items-center text-gray-500 text-xs"><span class="text-lg">🏠</span>首页</a>
+        <a href="/copywriting" class="flex flex-col items-center text-pink-500 text-xs"><span class="text-lg">📝</span>文案</a>
+        <a href="/history" class="flex flex-col items-center text-gray-500 text-xs"><span class="text-lg">📋</span>历史</a>
+        <a href="https://support.qq.com/products/800887" target="_blank" class="flex flex-col items-center text-gray-500 text-xs"><span class="text-lg">💬</span>反馈</a>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Upload Section -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">📤 上传视频提取文案</h2>
+        <form id="uploadForm" onsubmit="uploadVideo(event)" class="flex flex-wrap gap-3 items-end">
+            <div class="flex-1 min-w-[300px]">
+                <input type="file" id="videoFile" accept="video/*"
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-400 focus:ring-2 focus:ring-pink-100 outline-none text-sm" required>
+            </div>
+            <button type="submit" id="uploadBtn"
+                    class="px-8 py-3 bg-pink-500 hover:bg-pink-600 text-white font-medium rounded-xl transition shadow-sm disabled:opacity-50">
+                🔍 提取文案
+            </button>
+        </form>
+        <div id="uploadStatus" class="hidden mt-3 text-sm"></div>
+    </div>
+
+    <!-- Downloaded Videos -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">📥 已下载视频</h2>
+        <div id="videoList" class="space-y-2">
+            <p class="text-sm text-gray-400 text-center py-8">⏳ 加载中...</p>
+        </div>
+        <div id="cwPagination" class="flex items-center justify-center gap-2 mt-4"></div>
+    </div>
+
+<footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-gray-400">
+    <a href="https://beian.miit.gov.cn/" target="_blank" class="hover:text-gray-500">浙ICP备2026035112号-1</a>
+    &nbsp;版权所有 © 2026
+</footer>
+
+</main>
+
+<!-- Copywriting Result Modal -->
+<div id="copywritingModal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50"></div>
+
+<script src="/static/app.js"></script>
+<script src="/static/copywriting.js"></script>
+</body>
+</html>
